@@ -1,0 +1,161 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px;               /* bigger number = smaller background picture */
+  background: #1a2416;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* The background picture (no border) */
+.board {
+  position: relative;
+  flex: 1;
+  background-image: url("background.png");
+  background-size: cover;
+  background-position: center;
+  border-radius: 16px;
+}
+
+/* Title box */
+header {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 8px 18px;
+  background: rgba(20, 30, 15, 0.8);
+  border-radius: 12px;
+}
+header h1 {
+  margin: 0;
+  font-size: 2rem;             /* same size as the labels */
+  color: white;                /* same color as the labels */
+}
+header p { margin: 4px 0 0; }
+
+/* Drop zones */
+.zone {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px;
+  border: 3px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+}
+#plants { top: 12px; height: 42%; }
+#fungi  { top: 50%;  bottom: 12px; }
+
+.zone.hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: white;
+}
+
+/* "Plants" / "Fungi" labels */
+.label {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  padding: 6px 18px;
+  font-size: 2rem;             /* same size as the title */
+  font-weight: bold;
+  color: white;                /* same color as the title */
+  background: rgba(20, 30, 15, 0.8);
+  border-radius: 999px;
+}
+
+/* Tray along the bottom */
+.tray {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 24px;
+  min-height: 130px;
+  background: #2a3823;
+  border-radius: 16px;
+}
+
+/* Nutrient pictures (no orange border, bigger) */
+.nutrient {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  background: white;
+  border-radius: 12px;
+  padding: 4px;
+  cursor: grab;
+  transition: transform 0.15s;
+}
+.nutrient:hover { transform: scale(1.1); }
+
+.zone .nutrient { width: 80px; height: 80px; }
+
+/* Tray + Submit button side by side */
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.bottom .tray { flex: 1; }
+
+/* Buttons */
+button {
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: white;
+  color: #1a2416;
+  cursor: pointer;
+}
+button:hover { background: #ffc8dd; }
+
+/* Green/red outline after submitting */
+.nutrient.right { outline: 5px solid #3fbf6f; }
+.nutrient.wrong { outline: 5px solid #e0533d; }
+
+/* Results box in the middle of the picture */
+.results {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(600px, 90%);
+  height: fit-content;
+  max-height: 85%;
+  overflow-y: auto;
+  z-index: 10;
+  padding: 20px 26px;
+  background: rgba(20, 30, 15, 0.95);
+  border-radius: 16px;
+}
+.results h2 { margin: 0 0 12px; font-size: 2rem; }
+.results li { margin-bottom: 10px; line-height: 1.4; }
+.hidden { display: none; }
+
+/* Falling emoji confetti */
+.confetti {
+  position: fixed;
+  top: -60px;
+  z-index: 100;
+  pointer-events: none;     /* so it never blocks clicks */
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(540deg); }
+}

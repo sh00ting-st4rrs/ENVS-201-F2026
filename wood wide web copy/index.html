@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Wood Wide Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="board">
+    <header>
+      <h1>The Wood Wide Web</h1>
+      <p>Drag each nutrient to where it goes, then press Submit.</p>
+    </header>
+
+    <div class="zone" id="plants"><span class="label">🌳 Plants</span></div>
+    <div class="zone" id="fungi"><span class="label">🍄 Fungi</span></div>
+
+    <!-- Results box (hidden until you submit) -->
+    <div class="results hidden" id="results">
+      <h2 id="score"></h2>
+      <ul id="feedback"></ul>
+      <button id="try-again">↺ Try again</button>
+    </div>
+  </main>
+
+  <div class="bottom">
+    <section class="tray">
+      <!-- data-answer = where each nutrient belongs -->
+      <img class="nutrient" src="sucrose.png" alt="Sucrose (sugar)" id="sucrose" data-answer="fungi" draggable="true">
+      <img class="nutrient" src="fatty-acid.png" alt="Palmitoleic acid (fatty acid)" id="fatty-acid" data-answer="fungi" draggable="true">
+      <img class="nutrient" src="water.png" alt="Water" id="water" data-answer="plants" draggable="true">
+      <img class="nutrient" src="phosphate.png" alt="Phosphate" id="phosphate" data-answer="plants" draggable="true">
+      <img class="nutrient" src="ammonium.png" alt="Ammonium (nitrogen)" id="ammonium" data-answer="plants" draggable="true">
+      <img class="nutrient" src="amino-acid.png" alt="Amino acid" id="amino-acid" data-answer="plants" draggable="true">
+      <img class="nutrient" src="zinc-iron-copper.png" alt="Zinc, iron and copper" id="metals" data-answer="plants" draggable="true">
+    </section>
+    <button id="submit">Submit</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
